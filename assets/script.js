@@ -6,10 +6,10 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
  var f=document.getElementById('enquiry');
  if(f){f.addEventListener('submit',function(ev){ev.preventDefault();
-   var name=document.getElementById('name').value,svc=document.getElementById('service').value,msg=document.getElementById('message').value;
-   var text='Hello Nicola, I am '+name+'. I would like to enquire about '+svc+'. '+msg;
-   window.open('https://ig.me/m/theblackrosethurnscoe','_blank');
+   var name=document.getElementById('name').value,svc=document.getElementById('service').value,msg=document.getElementById('message').value;var em=document.getElementById('email'),ph=document.getElementById('phone');var extra=((em&&em.value)?' Email: '+em.value+'.':'')+((ph&&ph.value)?' Phone: '+ph.value+'.':'');
+   var text='Hello Nicola, I am '+name+'. I would like to enquire about '+svc+'. '+msg+extra;
+   window.open('https://wa.me/447933551833?text='+encodeURIComponent(text),'_blank');
    var out=document.getElementById('form-note');
-   if(out){out.textContent='Instagram messages opened in a new tab. Please paste this message: "'+text+'"';}
+   if(out){out.textContent='WhatsApp opened in a new tab with your message ready to send.';}
  });}
 });
